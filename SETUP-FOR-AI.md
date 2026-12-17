@@ -64,7 +64,7 @@ python3 -m unittest discover -s tests -v && python3 scripts/lint-wiki.py
 
 - 用户**有**跨工具规则仓：把路由段作为独立一节合入其规则正本（走该仓自己的修改流程），一次全部工具生效。若用的是配套规则仓 [vvnocode/AGENTS.md](https://github.com/vvnocode/AGENTS.md)，其正本已内置路由段，确认版本包含「全局知识工作台」一节即可，无需重复合入。
 - 用户**没有**、且愿意采用配套规则仓：征得同意后按 <https://github.com/vvnocode/AGENTS.md> 的 README 安装（clone 后把各工具用户级入口软链到其正本），路由段随仓自带。不愿引入整套规范的走下一条。
-- 用户**没有**：把路由段分别追加到在用工具的用户级规则文件——`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、`~/.gemini/GEMINI.md`、`~/.config/opencode/AGENTS.md` 等（文件不存在则创建）。只处理用户实际在用的工具。
+- 用户**没有**：把路由段分别追加到在用工具的用户级规则文件——`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、`~/.gemini/GEMINI.md`、`~/.config/opencode/AGENTS.md`、`~/.pi/agent/AGENTS.md` 等（文件不存在则创建）。只处理用户实际在用的工具。
 
 **追加前把完整改动展示给用户并获得同意。** 已含同名章节则先对比差异，一致就跳过。
 
