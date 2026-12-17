@@ -1,6 +1,6 @@
 # 记忆与多 Agent
 
-目标：Claude Code、Codex、dsh、opencode 等在本仓共用**一份指令（`AGENTS.md`）、一份仓内记忆（`.memory/`）**，换工具不丢上下文。
+目标：Claude Code、Codex、dsh、opencode、pi 等在本仓共用**一份指令（`AGENTS.md`）、一份仓内记忆（`.memory/`）**，换工具不丢上下文。
 
 ## 分工：接线交给 agent-memory-setup
 

@@ -2,7 +2,7 @@
 
 > 个人 LLM Wiki 工作台：可作为**全局工作台**——任何 AI 编码工具、在任何项目里沉淀的经验都汇入同一份 Wiki 并自动上传；也可作为**专项工作台**——clone 后直接进入目录，为单一业务域独立使用。
 
-适用于 Claude Code、Codex、Cursor、OpenCode、Gemini CLI、DeepSeek Harness 等支持用户级规则文件的编码 Agent。思想承 [Karpathy LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)（原料与编译知识分层，ingest / query / lint 三环维护），并在其上扩展了**全局化**（跨项目、跨工具共用一份）、**多项目分区**、**私有区**与 **learning 学习模块**（第四环）。
+适用于 Claude Code、Codex、Cursor、OpenCode、Gemini CLI、DeepSeek Harness、Pi 等支持用户级规则文件的编码 Agent。思想承 [Karpathy LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)（原料与编译知识分层，ingest / query / lint 三环维护），并在其上扩展了**全局化**（跨项目、跨工具共用一份）、**多项目分区**、**私有区**与 **learning 学习模块**（第四环）。
 
 - [为什么需要它](#为什么需要它) · [快速开始](#快速开始) · [工作原理](#工作原理) · [日常使用](#日常使用) · [工具兼容性](#工具兼容性) · [两件套](#两件套) · [目录结构](#目录结构) · [模板升级](#模板升级与维护) · [FAQ](#设计决策faq)
 
@@ -103,7 +103,7 @@ python3 -m unittest discover -s tests -v && python3 scripts/lint-wiki.py
 兼容分两层：
 
 - **L1 规则路由（必需，决定「适不适用」）**：工具能读取用户级 Markdown 规则文件即可。路由段让模型按路径读 `~/.llm-wiki/wiki/index.md` 与各 `SKILL.md`——不依赖任何工具专有的 Skill 机制。
-- **L2 原生 Skill 挂载（增强，可选）**：工具有全局技能目录的，bootstrap 额外建链接，获得自动技能路由。全局形态挂载 `~/.agents/skills/`、`~/.claude/skills/`、`~/.codex/skills/` 三处：前者是跨工具约定俗成的发现根（dsh、Cline、Dexto、Kimi、Loaf、Warp、Zed 等直接读它），Claude 与 Codex 不扫它、只认自己的目录，故三处都挂，均指向仓内 canonical。
+- **L2 原生 Skill 挂载（增强，可选）**：工具有全局技能目录的，bootstrap 额外建链接，获得自动技能路由。全局形态挂载 `~/.agents/skills/`、`~/.claude/skills/`、`~/.codex/skills/` 三处：前者是跨工具约定俗成的发现根（dsh、Pi、Cline、Dexto、Kimi、Loaf、Warp、Zed 等直接读它），Claude 与 Codex 不扫它、只认自己的目录，故三处都挂，均指向仓内 canonical。
 
 | 工具 | 用户级规则入口 | L1 路由 | L2 Skill 挂载 |
 |---|---|---|---|
@@ -111,6 +111,7 @@ python3 -m unittest discover -s tests -v && python3 scripts/lint-wiki.py
 | Codex | `~/.codex/AGENTS.md` | ✓ | ✓ `~/.codex/skills/` |
 | OpenCode | `~/.config/opencode/AGENTS.md` | ✓ | ✓ 经 `~/.claude/skills/` 与 `~/.agents/skills/`（它也扫这两处，不必另挂 `~/.config/opencode/skills/`） |
 | DeepSeek Harness | `$DSH_HOME/AGENTS.md`（默认 `~/.dsh/AGENTS.md`） | ✓ | ✓ `~/.agents/skills/` |
+| Pi | `$PI_CODING_AGENT_DIR/AGENTS.md`（默认 `~/.pi/agent/AGENTS.md`） | ✓ | ✓ `~/.agents/skills/`；专项实例仓内的 `.agents/skills/` 要先信任项目才加载 |
 | Gemini CLI | `~/.gemini/GEMINI.md` | ✓ | —（走 L1 文件引用） |
 | Cursor | 设置中的 User Rules | ✓（粘贴路由段） | — |
 
